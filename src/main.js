@@ -80,9 +80,14 @@ async function init() {
   keyLight.shadow.normalBias = 0.025;
   scene.add(keyLight);
 
-  const rimLight = new THREE.DirectionalLight(0xa7e4f0, 0.68);
+  const rimLight = new THREE.DirectionalLight(0xa7e4f0, 0.72);
   rimLight.position.set(-14, 10, -10);
   scene.add(rimLight);
+
+  // Subtle front sky bounce so dark forged steel rivets & Plimsoll faces read with crisp editorial tone
+  const frontFill = new THREE.DirectionalLight(0xeef6fb, 0.58);
+  frontFill.position.set(2, 6, 18);
+  scene.add(frontFill);
 
   // 4. Procedural Textures, Stage, Hero Assets & Overlay (pre-allocated once at init!)
   const tex = createProceduralTextures();

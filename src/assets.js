@@ -33,24 +33,24 @@ export function createSteelOrigami(tex) {
     map: tex.steelMap,
     roughnessMap: tex.steelRough,
     bumpMap: tex.steelBump,
-    bumpScale: 0.022,
-    roughness: 0.48,
-    metalness: 0.56,
+    bumpScale: 0.024,
+    roughness: 0.44,
+    metalness: 0.40,
   });
   const innerSteelMat = new THREE.MeshStandardMaterial({
-    color: "#4B6278",
+    color: "#6A8299",
     bumpMap: tex.steelBump,
     bumpScale: 0.012,
-    roughness: 0.58,
-    metalness: 0.42,
+    roughness: 0.56,
+    metalness: 0.32,
   });
   const frontWallMat = new THREE.MeshStandardMaterial({
     map: tex.steelMap,
     roughnessMap: tex.steelRough,
     bumpMap: tex.steelBump,
-    bumpScale: 0.022,
-    roughness: 0.48,
-    metalness: 0.56,
+    bumpScale: 0.024,
+    roughness: 0.44,
+    metalness: 0.40,
     transparent: true,
     opacity: 1.0,
   });
@@ -114,20 +114,20 @@ export function createSteelOrigami(tex) {
   // 1. Keel / Bottom Steel Plate (scales smoothly out from cube base)
   const keelPlate = new THREE.Mesh(
     new RoundedBoxGeometry(4.25, 0.14, HW - 0.16, 2, 0.025),
-    steelMat
+    innerSteelMat
   );
-  keelPlate.position.set(-0.22, keelY + 0.07, 0);
+  keelPlate.position.set(-0.22, keelY + 0.09, 0);
   keelPlate.castShadow = true;
   keelPlate.receiveShadow = true;
   addInkEdges(keelPlate, 0.34);
   hullGroup.add(keelPlate);
 
-  // Red anti-fouling lower hull accent stripe (classic maritime craft touch!)
+  // Red anti-fouling lower hull accent stripe strictly underneath keel (zero bleed into cargo bay!)
   const keelStripe = new THREE.Mesh(
-    new THREE.BoxGeometry(4.28, 0.22, HW - 0.10),
+    new THREE.BoxGeometry(4.30, 0.12, HW - 0.04),
     coralMat
   );
-  keelStripe.position.set(-0.22, keelY + 0.16, 0);
+  keelStripe.position.set(-0.22, keelY + 0.03, 0);
   hullGroup.add(keelStripe);
 
   // 2. Back (Port) Hull Wall — hinged along bottom rear keel edge!
@@ -180,7 +180,7 @@ export function createSteelOrigami(tex) {
     polygonOffsetUnits: -2,
   });
   const plimsollPlaque = new THREE.Mesh(new THREE.PlaneGeometry(1.16, 0.58), plimsollMat);
-  plimsollPlaque.position.set(0.65, (HH - 0.14) * 0.56, WALL_T * 0.5 + 0.015);
+  plimsollPlaque.position.set(0.65, (HH - 0.14) * 0.65, WALL_T * 0.5 + 0.015);
   plimsollPlaque.renderOrder = 6;
   starboardPivot.add(plimsollPlaque);
 
@@ -244,10 +244,15 @@ export function createSteelOrigami(tex) {
   bowFloorShape.closePath();
   const bowFloorGeo = new THREE.ExtrudeGeometry(bowFloorShape, { depth: 0.14, bevelEnabled: false });
   bowFloorGeo.rotateX(Math.PI / 2);
-  const bowFloor = new THREE.Mesh(bowFloorGeo, steelMat);
-  bowFloor.position.y = 0.02;
+  const bowFloor = new THREE.Mesh(bowFloorGeo, innerSteelMat);
+  bowFloor.position.y = 0.04;
   bowFloor.castShadow = true;
   bowPivot.add(bowFloor);
+
+  const bowCoralStripe = new THREE.Mesh(bowFloorGeo, coralMat);
+  bowCoralStripe.scale.set(1.03, 0.85, 1.04);
+  bowCoralStripe.position.y = -0.04;
+  bowPivot.add(bowCoralStripe);
 
   const bowCheekLen = Math.hypot(0.92, HW * 0.5 - 0.06);
   const bowCheekAng = Math.atan2(HW * 0.5 - 0.06, 0.92);
@@ -675,17 +680,17 @@ export function createArchimedesScale(tex) {
   pillar.castShadow = true;
   group.add(pillar);
 
-  // Cream engraved Archimedes equilibrium dial plaque behind fulcrum
+  // Cream engraved Archimedes equilibrium dial plaque mounted in FRONT of pillar so text & needle are 100% clear!
   const dialBoard = new THREE.Mesh(
-    new THREE.BoxGeometry(1.56, 0.78, 0.06),
+    new THREE.BoxGeometry(1.62, 0.82, 0.06),
     [
       brassMat, brassMat, brassMat, brassMat,
       new THREE.MeshBasicMaterial({ map: tex.scaleDialMap }),
       brassMat,
     ]
   );
-  dialBoard.position.set(0, LAYOUT.SCALE_FULCRUM_Y - 0.55, -0.14);
-  addInkEdges(dialBoard, 0.32);
+  dialBoard.position.set(0, LAYOUT.SCALE_FULCRUM_Y - 0.64, 0.16);
+  addInkEdges(dialBoard, 0.34);
   group.add(dialBoard);
 
   // Pivoting balance beam at fulcrum top
@@ -699,14 +704,15 @@ export function createArchimedesScale(tex) {
   addInkEdges(beam, 0.34);
   beamPivot.add(beam);
 
-  const fulcrumPin = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.26, 16), darkMat);
+  const fulcrumPin = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.42, 16), darkMat);
   fulcrumPin.rotation.x = Math.PI / 2;
+  fulcrumPin.position.z = 0.07;
   beamPivot.add(fulcrumPin);
 
-  // Needle pointer extending straight down over the dial
-  const needle = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.62, 8), new THREE.MeshStandardMaterial({ color: PALETTE.coral, roughness: 0.4 }));
+  // Coral needle pointer extending cleanly in front of the dial face!
+  const needle = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.66, 8), new THREE.MeshStandardMaterial({ color: PALETTE.coral, roughness: 0.4 }));
   needle.rotation.z = Math.PI;
-  needle.position.set(0, -0.36, 0.06);
+  needle.position.set(0, -0.38, 0.24);
   beamPivot.add(needle);
 
   // Helper to build a plumb counter-rotated hanging pan
@@ -817,14 +823,24 @@ export function createCargoContainers(tex, worldParent, hullCargoMount) {
       roughness: 0.62,
       metalness: 0.18,
     });
-    // Exact parametric size: 0.86 L x 0.64 H x 1.18 W -> clean clearance between bulkheads!
-    const mesh = new THREE.Mesh(new RoundedBoxGeometry(0.86, 0.64, 1.18, 2, 0.025), mat);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    addInkEdges(mesh, 0.36);
-    mesh.visible = false;
-    worldParent.add(mesh);
-    return { mesh, slotX: sp.slotX, mounted: false };
+    // Two-tier marine container stack (0.86 L x 1.54 H x 1.24 W) so bright cargo proudly crowns above the gunwale!
+    const boxGroup = new THREE.Group();
+    const lower = new THREE.Mesh(new RoundedBoxGeometry(0.86, 0.76, 1.26, 2, 0.025), mat);
+    lower.position.y = 0.38;
+    lower.castShadow = true;
+    lower.receiveShadow = true;
+    addInkEdges(lower, 0.36);
+
+    const upper = new THREE.Mesh(new RoundedBoxGeometry(0.86, 0.72, 1.26, 2, 0.025), mat);
+    upper.position.y = 0.76 + 0.36;
+    upper.castShadow = true;
+    upper.receiveShadow = true;
+    addInkEdges(upper, 0.36);
+
+    boxGroup.add(lower, upper);
+    boxGroup.visible = false;
+    worldParent.add(boxGroup);
+    return { mesh: boxGroup, slotX: sp.slotX, mounted: false };
   });
 
   function update(st) {
@@ -842,8 +858,8 @@ export function createCargoContainers(tex, worldParent, hullCargoMount) {
           hullCargoMount.add(it.mesh);
           it.mounted = true;
         }
-        // Rest container bottom flush on cargoMount floor (local y = 0 -> center at +0.32)
-        it.mesh.position.set(it.slotX, 0.32, 0);
+        // Rest container stack bottom flush on cargoMount floor (local y = 0)
+        it.mesh.position.set(it.slotX, 0.0, 0);
         it.mesh.rotation.set(0, 0, 0);
       } else {
         // Descending from crane magnet above the hull bay
@@ -851,10 +867,10 @@ export function createCargoContainers(tex, worldParent, hullCargoMount) {
           worldParent.add(it.mesh);
           it.mounted = false;
         }
-        const targetY = st.heroY - LAYOUT.HULL_H * 0.5 + 0.18 + 0.32;
+        const targetY = st.heroY - LAYOUT.HULL_H * 0.5 + 0.18;
         it.mesh.position.set(
           LAYOUT.TANK_X + it.slotX,
-          lerp(LAYOUT.CRANE_BOOM_Y - 1.25, targetY, cs.dropU),
+          lerp(LAYOUT.CRANE_BOOM_Y - 1.95, targetY, cs.dropU),
           LAYOUT.TANK_Z
         );
         it.mesh.rotation.set(0, 0, Math.sin(st.t * 4.5 + i) * 0.03 * (1 - cs.dropU));

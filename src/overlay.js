@@ -161,17 +161,17 @@ export function createOverlay(canvas, cues = []) {
       const slideY = lerp(-18, 0, easeOutCubic(remap(t, 1.0, 1.9)));
       ctx.save();
       ctx.translate(0, slideY);
-      drawPaperCard(ctx, 44, 36, 488, 124, { accentColor: PALETTE.coral, radius: 12, alpha: titleAlpha });
+      drawPaperCard(ctx, 36, 28, 448, 114, { accentColor: PALETTE.coral, radius: 12, alpha: titleAlpha });
       ctx.globalAlpha = titleAlpha;
 
       ctx.fillStyle = PALETTE.waterDeep;
-      ctx.font = '700 11.5px "JetBrains Mono", monospace';
-      ctx.fillText("EKSPERIMEN FISIKA 2.5D  ·  PRINSIP ARCHIMEDES", 64, 62);
+      ctx.font = '700 11px "JetBrains Mono", monospace';
+      ctx.fillText("EKSPERIMEN FISIKA 2.5D  ·  PRINSIP ARCHIMEDES", 56, 52);
 
       ctx.fillStyle = PALETTE.ink;
-      ctx.font = '900 28px "Fraunces", serif';
-      ctx.fillText("Kenapa Kapal Baja Raksasa", 64, 100);
-      ctx.fillText("Bisa Mengapung?", 64, 134);
+      ctx.font = '900 26px "Fraunces", serif';
+      ctx.fillText("Kenapa Kapal Baja Raksasa", 56, 88);
+      ctx.fillText("Bisa Mengapung?", 56, 120);
       ctx.restore();
     }
 
@@ -471,19 +471,19 @@ export function createOverlay(canvas, cues = []) {
       ctx.font = '600 13px "Plus Jakarta Sans", sans-serif';
       ctx.fillText("Air di bawah garis merah = cadangan udara aman.", 64, 114);
 
-      // Subtle dashed pointer toward Plimsoll plaque on hull side
-      const target = project(st.heroX + 0.45, st.heroY + 0.05, LAYOUT.HULL_W * 0.5, camera);
+      // Subtle dashed pointer landing cleanly on left rim of Plimsoll circle (never occluding mark!)
+      const target = project(st.heroX + 0.08, st.heroY + 0.16, LAYOUT.HULL_W * 0.5, camera);
       ctx.strokeStyle = PALETTE.coral;
       ctx.lineWidth = 2.2;
       ctx.setLineDash([6, 4]);
       ctx.beginPath();
       ctx.moveTo(440, 86);
-      ctx.lineTo(target.x - 16, target.y);
+      ctx.lineTo(target.x - 18, target.y - 4);
       ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = PALETTE.coral;
       ctx.beginPath();
-      ctx.arc(target.x - 16, target.y, 5.5, 0, Math.PI * 2);
+      ctx.arc(target.x - 18, target.y - 4, 5.5, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }

@@ -59,7 +59,7 @@ jobs:
         run: pip install --quiet numpy scipy soundfile
 
       - name: Run Look-Dev & Asset QA
-        if: inputs.mode == 'lookdev'
+        if: inputs.mode == 'lookdev' || inputs.mode == 'qa-and-audio'
         run: node scripts/still.mjs . --plan out/lookdev/plan.json --angle swiftshader
 
       - name: Fetch CC0 SFX, export events & build audio mix

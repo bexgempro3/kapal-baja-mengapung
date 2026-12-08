@@ -111,22 +111,40 @@ export function createProceduralTextures() {
   pCtx.fillStyle = gutterL;
   pCtx.fillRect(0, 0, 90, 1024);
 
-  // Faint compass rose & technical caption watermark in page corner
+  // Faint compass rose & editorial plate caption watermark in page corner
   pCtx.save();
-  pCtx.translate(120, 904);
-  pCtx.strokeStyle = "rgba(22, 37, 51, 0.14)";
-  pCtx.lineWidth = 1.5;
+  pCtx.translate(126, 898);
+  pCtx.strokeStyle = "rgba(22, 37, 51, 0.22)";
+  pCtx.lineWidth = 1.6;
   pCtx.beginPath();
-  pCtx.arc(0, 0, 34, 0, Math.PI * 2);
+  pCtx.arc(0, 0, 36, 0, Math.PI * 2);
+  pCtx.stroke();
+  pCtx.beginPath();
+  pCtx.arc(0, 0, 26, 0, Math.PI * 2);
   pCtx.stroke();
   for (let k = 0; k < 8; k++) {
     const ang = (k * Math.PI) / 4;
     pCtx.beginPath();
     pCtx.moveTo(0, 0);
-    pCtx.lineTo(Math.cos(ang) * (k % 2 === 0 ? 34 : 20), Math.sin(ang) * (k % 2 === 0 ? 34 : 20));
+    pCtx.lineTo(Math.cos(ang) * (k % 2 === 0 ? 36 : 20), Math.sin(ang) * (k % 2 === 0 ? 36 : 20));
     pCtx.stroke();
   }
   pCtx.restore();
+
+  pCtx.fillStyle = "rgba(22, 37, 51, 0.34)";
+  pCtx.font = "700 16px monospace";
+  pCtx.fillText("PLAT IV · LABORATORIUM DAYA APUNG", 66, 82);
+  pCtx.fillText("SKALA MODEL 1:100  ·  ARCHIMEDES", 66, 974);
+  // Subtle blueprint measurement ticks along bottom margin
+  pCtx.strokeStyle = "rgba(22, 37, 51, 0.22)";
+  pCtx.lineWidth = 1.4;
+  for (let tx = 440; tx <= 940; tx += 20) {
+    const th = tx % 100 === 0 ? 16 : 8;
+    pCtx.beginPath();
+    pCtx.moveTo(tx, 976);
+    pCtx.lineTo(tx, 976 - th);
+    pCtx.stroke();
+  }
 
   // 3. Hardcover Book Cloth Texture
   const coverCanvas = makeCanvas(512, 512);
@@ -148,13 +166,13 @@ export function createProceduralTextures() {
   cCtx.lineWidth = 1.5;
   cCtx.strokeRect(36, 36, 440, 440);
 
-  // 4. Forged Brushed Dark Steel (Albedo, Roughness, Bump)
+  // 4. Forged Brushed Dark Steel (Albedo, Roughness, Bump) — lifted value so rivets & grain read clearly!
   const steelCanvas = makeCanvas(512, 512);
   const sCtx = steelCanvas.getContext("2d");
   const sGrad = sCtx.createLinearGradient(0, 0, 512, 512);
-  sGrad.addColorStop(0, "#4A6178");
-  sGrad.addColorStop(0.5, "#3A4E63");
-  sGrad.addColorStop(1, "#2D3E50");
+  sGrad.addColorStop(0, "#66809A");
+  sGrad.addColorStop(0.5, "#516A82");
+  sGrad.addColorStop(1, "#3E546B");
   sCtx.fillStyle = sGrad;
   sCtx.fillRect(0, 0, 512, 512);
 
@@ -275,42 +293,40 @@ export function createProceduralTextures() {
     return toTexture(c);
   }
 
-  // 7. Graduated Acrylic Tank Scale Plaque (Transparent PNG-style CanvasTexture)
+  // 7. Graduated Acrylic Tank Scale Plaque — calibrated pixel-exact to world Y bounds [0.39 .. 4.49]!
   const scaleCanvas = makeCanvas(256, 768);
   const scCtx = scaleCanvas.getContext("2d");
   scCtx.clearRect(0, 0, 256, 768);
   // Subtle translucent backing strip
-  scCtx.fillStyle = "rgba(250, 246, 238, 0.72)";
-  scCtx.fillRect(10, 14, 152, 740);
-  scCtx.strokeStyle = "rgba(22, 37, 51, 0.35)";
+  scCtx.fillStyle = "rgba(250, 246, 238, 0.78)";
+  scCtx.fillRect(10, 6, 158, 756);
+  scCtx.strokeStyle = "rgba(22, 37, 51, 0.38)";
   scCtx.lineWidth = 2;
-  scCtx.strokeRect(10, 14, 152, 740);
+  scCtx.strokeRect(10, 6, 158, 756);
 
   // Header
   scCtx.fillStyle = PALETTE.ink;
   scCtx.font = "700 18px sans-serif";
-  scCtx.fillText("SKALA m³", 24, 46);
+  scCtx.fillText("SKALA m³", 24, 34);
 
-  // Tick marks aligned to water height range (y=0.38..4.58 -> 4.2m height)
-  // Baseline WATER_BASE_Y = 2.38 is 0 m³ displaced -> normalized from bottom = (2.38 - 0.38) / 4.2 = 0.476
-  // Each +1 m³ displaced = +0.072m -> +16 m³ = +1.152m -> y = 3.532 -> norm = 0.750
-  const tankH = 4.2;
-  const baseNorm = (2.38 - 0.38) / tankH;
-  const perM3Norm = 0.074 / tankH;
-
+  // Exact world Y mapping: plaque mesh height = 4.10 centered at y = 2.44 -> yMin = 0.39, yMax = 4.49
+  // UV v=0 is canvas y=768 (world 0.39), UV v=1 is canvas y=0 (world 4.49)
+  const yMin = 0.39;
+  const ySpan = 4.10;
   for (let m3 = -6; m3 <= 22; m3 += 1) {
-    const normY = baseNorm + m3 * perM3Norm;
-    if (normY < 0.06 || normY > 0.90) continue;
-    const py = 740 - normY * 710;
-    const isMajor = m3 % 5 === 0 || m3 === 0;
-    scCtx.strokeStyle = m3 === 0 ? PALETTE.coral : PALETTE.ink;
+    const worldY = 2.38 + m3 * 0.074;
+    const vNorm = (worldY - yMin) / ySpan;
+    if (vNorm < 0.04 || vNorm > 0.91) continue;
+    const py = (1.0 - vNorm) * 768;
+    const isMajor = m3 % 5 === 0 || m3 === 0 || m3 === 16;
+    scCtx.strokeStyle = m3 === 0 ? PALETTE.coral : m3 === 16 ? PALETTE.mint : PALETTE.ink;
     scCtx.lineWidth = m3 === 0 ? 4 : isMajor ? 3 : 1.5;
     scCtx.beginPath();
     scCtx.moveTo(14, py);
     scCtx.lineTo(isMajor ? 66 : 42, py);
     scCtx.stroke();
 
-    if (isMajor && m3 >= 0) {
+    if ((m3 % 5 === 0 || m3 === 0) && m3 >= 0) {
       scCtx.fillStyle = m3 === 0 ? PALETTE.coral : PALETTE.ink;
       scCtx.font = "700 22px monospace";
       scCtx.fillText(m3 === 0 ? "0" : `+${m3}`, 74, py + 7);

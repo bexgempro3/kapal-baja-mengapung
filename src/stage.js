@@ -213,11 +213,37 @@ export function createStage(tex) {
     roughness: 0.88,
   });
   const hillBack = createSilhouetteCard(
-    [[-8.4, 0], [-8.4, 1.3], [-6.1, 2.5], [-3.2, 1.5], [0.4, 2.3], [3.6, 1.6], [6.4, 2.8], [8.4, 1.4], [8.4, 0]],
+    [[-8.4, 0], [-8.4, 1.4], [-6.0, 2.7], [-3.0, 1.8], [0.5, 2.5], [3.6, 1.9], [6.4, 2.9], [8.4, 1.6], [8.4, 0]],
     hillMat,
-    -0.25
+    -0.35
   );
   backdropGroup.add(hillBack);
+
+  // Midground risograph sea-horizon cardstock strip + stylized paper clouds for richer 2.5D layering
+  const horizonBand = createSilhouetteCard(
+    [[-8.4, 0], [-8.4, 0.95], [8.4, 0.95], [8.4, 0]],
+    new THREE.MeshStandardMaterial({ color: "#D6CBB3", bumpMap: tex.paperBump, bumpScale: 0.012, roughness: 0.88 }),
+    -0.18
+  );
+  backdropGroup.add(horizonBand);
+
+  const cloudCardMat = new THREE.MeshStandardMaterial({
+    color: "#FAF6EE",
+    bumpMap: tex.paperBump,
+    bumpScale: 0.01,
+    roughness: 0.88,
+  });
+  for (const [cx, cy, cz, sc] of [[-4.8, 4.4, -0.30, 0.85], [3.8, 4.8, -0.25, 0.95], [6.8, 4.1, -0.20, 0.65]]) {
+    const cloud = createSilhouetteCard(
+      [[-1.1, 0], [1.1, 0], [1.1, 0.28], [0.75, 0.45], [0.35, 0.65], [-0.25, 0.58], [-0.65, 0.42], [-1.1, 0.25]],
+      cloudCardMat,
+      cz,
+      0.04
+    );
+    cloud.position.set(cx, cy, cz);
+    cloud.scale.setScalar(sc);
+    backdropGroup.add(cloud);
+  }
 
   // Miniature cardstock lighthouse on far right cliff (coastal maritime touch!)
   const lhGroup = new THREE.Group();
@@ -582,33 +608,33 @@ export function createStage(tex) {
   tankGroup.add(displacedBand);
 
   // --- BRASS OVERFLOW SPOUT & STREAM INTO ARCHIMEDES SCALE LEFT CATCH BEAKER ---
-  // Tank right wall is at world x = -0.35 + 3.70 = +3.35; scale left catch pan is at world x = 5.75 - 1.18 = +4.57!
+  // Positioned cleanly at y = 3.68 so spout stays well clear above the rising beaker rim!
   const spoutGroup = new THREE.Group();
-  spoutGroup.position.set(TW * 0.5 + 0.02, 3.18, 0.15);
+  spoutGroup.position.set(TW * 0.5 + 0.02, 3.68, 0.15);
   tankGroup.add(spoutGroup);
 
   const spoutPipe = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.10, 0.12, 0.96, 14),
+    new THREE.CylinderGeometry(0.095, 0.115, 0.86, 14),
     brassFrameMat
   );
-  spoutPipe.rotation.z = Math.PI / 2 + 0.15;
-  spoutPipe.position.set(0.46, -0.07, 0);
+  spoutPipe.rotation.z = Math.PI / 2 + 0.18;
+  spoutPipe.position.set(0.41, -0.07, 0);
   spoutPipe.castShadow = true;
   spoutGroup.add(spoutPipe);
 
   const spoutFlange = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.19, 0.19, 0.08, 16),
+    new THREE.CylinderGeometry(0.18, 0.18, 0.08, 16),
     brassFrameMat
   );
   spoutFlange.rotation.z = Math.PI / 2;
   spoutGroup.add(spoutFlange);
 
-  // Curved animated water pour stream landing directly inside scale left catch beaker (local x = +1.20 -> world +4.57!)
+  // Curved animated water pour stream dropping vertically into the center of scale left catch beaker
   const pourCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0.90, -0.14, 0),
-    new THREE.Vector3(1.10, -0.32, 0),
-    new THREE.Vector3(1.18, -0.78, 0),
-    new THREE.Vector3(1.20, -1.25, 0),
+    new THREE.Vector3(0.82, -0.15, 0),
+    new THREE.Vector3(1.06, -0.34, 0),
+    new THREE.Vector3(1.18, -0.92, 0),
+    new THREE.Vector3(1.20, -1.68, 0),
   ]);
   const pourStream = new THREE.Mesh(
     new THREE.TubeGeometry(pourCurve, 20, 0.075, 10, false),

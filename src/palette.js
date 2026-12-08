@@ -55,7 +55,7 @@ export const LAYOUT = {
   HULL_H: 1.56,
 
   CRANE_X: -5.65,
-  CRANE_Z: -0.55,
+  CRANE_Z: 0.0,
   CRANE_BOOM_Y: 6.95,
 
   SCALE_X: 5.75,
