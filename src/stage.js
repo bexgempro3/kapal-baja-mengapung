@@ -776,12 +776,13 @@ export function createStage(tex) {
     boltMesh.position.y = boltY;
     boltMesh.rotation.y = t * 0.9;
 
-    // 3. Rear paper cargo ship silhouette (S1)
+    // 3. Rear paper cargo ship silhouette cruising clearly along right sea horizon (S1)
     s1ShipGroup.visible = s1ShipVis > 0.01;
     s1ShipGroup.position.x = s1ShipX;
-    s1ShipGroup.position.y = 0.22 + Math.sin(t * 2.4) * 0.06;
+    s1ShipGroup.position.y = 1.48 + Math.sin(t * 2.4) * 0.06;
+    s1ShipGroup.position.z = -3.75;
     s1ShipGroup.rotation.z = Math.cos(t * 2.0) * 0.035;
-    s1ShipGroup.scale.setScalar(clamp(s1ShipVis, 0.01, 1));
+    s1ShipGroup.scale.setScalar(clamp(s1ShipVis * 1.18, 0.01, 1.18));
 
     // 4. Layered risograph paper ocean waves (S1 background & S9 grand pop-up waves)
     waveRibbonsGroup.visible = wavesOut > 0.01;

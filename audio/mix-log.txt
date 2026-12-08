@@ -1,0 +1,1 @@
+events 40/40 | vo -20.2dB | fx -27.0dB | amb -39.7dB

@@ -63,8 +63,8 @@ export const LAYOUT = {
   SCALE_FULCRUM_Y: 3.35,
   SCALE_ARM_HALF: 1.18,
 
-  PEDESTAL_X: -5.65,
-  PEDESTAL_Z: -3.55,
+  PEDESTAL_X: -4.15,
+  PEDESTAL_Z: -3.35,
 };
 
 export function mulberry32(seed) {

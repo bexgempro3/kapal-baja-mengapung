@@ -369,14 +369,14 @@ export function createOverlay(canvas, cues = []) {
     }
 
     // -----------------------------------------------------------------------
-    // 6. S6 AVERAGE DENSITY BAR CHART PANEL (top-left, 59.6s -> 67.9s)
+    // 6. S6 AVERAGE DENSITY BAR CHART PANEL (top-right clear of 3D pedestal, 59.6s -> 67.9s)
     // -----------------------------------------------------------------------
     const densAlpha = smoothstep(59.6, 60.4, t) * (1 - smoothstep(67.3, 68.0, t));
     if (densAlpha > 0.01) {
-      const px = 44;
-      const py = 36;
-      const pw = 420;
-      const ph = 228;
+      const pw = 436;
+      const ph = 236;
+      const px = W - pw - 38;
+      const py = 32;
       drawPaperCard(ctx, px, py, pw, ph, { accentColor: PALETTE.mint, radius: 12, alpha: densAlpha });
       ctx.save();
       ctx.globalAlpha = densAlpha;
@@ -385,69 +385,75 @@ export function createOverlay(canvas, cues = []) {
       ctx.font = '700 11.5px "JetBrains Mono", monospace';
       ctx.fillText("PERBANDINGAN MASSA JENIS RATA-RATA", px + 20, py + 28);
 
-      const grow = easeOutCubic(remap(t, 61.8, 65.2));
+      const grow = easeOutCubic(remap(t, 61.6, 65.0));
       const chartX = px + 22;
-      const chartW = 360;
-      const maxD = 8.5;
-      const waterX = chartX + (1.0 / maxD) * chartW;
+      const chartW = 376;
+      // Clean piecewise visual scale so 0.45, 1.00 (water threshold), and 7.85 never collide!
+      const waterX = chartX + 132;
+      const steelEndW = 352;
+      const hullEndW = 60;
 
       // Dashed water threshold line (1.00 g/cm³)
       ctx.strokeStyle = PALETTE.waterBody;
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2.2;
       ctx.setLineDash([5, 4]);
       ctx.beginPath();
-      ctx.moveTo(waterX, py + 48);
-      ctx.lineTo(waterX, py + 196);
+      ctx.moveTo(waterX, py + 52);
+      ctx.lineTo(waterX, py + 202);
       ctx.stroke();
       ctx.setLineDash([]);
 
       ctx.fillStyle = PALETTE.waterDeep;
-      ctx.font = '700 11px "JetBrains Mono", monospace';
-      ctx.fillText("Air: 1,00 g/cm³", waterX + 6, py + 58);
+      ctx.font = '700 11.5px "JetBrains Mono", monospace';
+      ctx.fillText("Batas Air: 1,00 g/cm³", waterX + 8, py + 62);
 
       // Bar 1: Solid Steel 7.85 g/cm³
-      const b1Y = py + 76;
+      const b1Y = py + 84;
       ctx.fillStyle = PALETTE.ink;
       ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
       ctx.fillText("Balok Baja Padat", chartX, b1Y);
-      const b1W = (7.85 / maxD) * chartW * grow;
-      ctx.fillStyle = PALETTE.coral;
-      roundRect(ctx, chartX, b1Y + 8, Math.max(8, b1W), 22, 5);
-      ctx.fill();
       ctx.fillStyle = PALETTE.coralDark;
-      ctx.font = '700 13px "JetBrains Mono", monospace';
-      ctx.fillText("7,85 g/cm³  · TENGGELAM", chartX + 8, b1Y + 46);
+      ctx.font = '700 12.5px "JetBrains Mono", monospace';
+      ctx.textAlign = "right";
+      ctx.fillText("7,85 g/cm³ · TENGGELAM", chartX + chartW, b1Y);
+      ctx.textAlign = "left";
+
+      ctx.fillStyle = PALETTE.coral;
+      roundRect(ctx, chartX, b1Y + 9, Math.max(10, steelEndW * grow), 24, 5);
+      ctx.fill();
 
       // Bar 2: Hollow Steel Hull + Air 0.45 g/cm³
-      const b2Y = py + 148;
+      const b2Y = py + 150;
       ctx.fillStyle = PALETTE.ink;
       ctx.font = '700 13px "Plus Jakarta Sans", sans-serif';
       ctx.fillText("Lambung Baja + Udara", chartX, b2Y);
-      const b2W = (0.45 / maxD) * chartW * grow;
       ctx.fillStyle = PALETTE.mint;
-      roundRect(ctx, chartX, b2Y + 8, Math.max(10, b2W), 22, 5);
-      ctx.fill();
-      ctx.fillStyle = PALETTE.mint;
-      ctx.font = '700 13px "JetBrains Mono", monospace';
-      ctx.fillText("0,45 g/cm³  · MENGAPUNG (< 1,00)", chartX + Math.max(18, b2W) + 12, b2Y + 24);
+      ctx.font = '700 12.5px "JetBrains Mono", monospace';
+      ctx.textAlign = "right";
+      ctx.fillText("0,45 g/cm³ · MENGAPUNG", chartX + chartW, b2Y);
+      ctx.textAlign = "left";
 
-      // Stamp badge at 66.2s
+      ctx.fillStyle = PALETTE.mint;
+      roundRect(ctx, chartX, b2Y + 9, Math.max(10, hullEndW * grow), 24, 5);
+      ctx.fill();
+
+      // Stamp badge at 66.2s cleanly positioned bottom-right of bar 2!
       const stampU = easeOutBack(remap(t, 66.1, 66.6), 1.6);
       if (stampU > 0.02) {
         ctx.save();
-        ctx.translate(px + pw - 92, py + ph - 34);
-        ctx.rotate(-0.08);
+        ctx.translate(px + pw - 96, py + ph - 30);
+        ctx.rotate(-0.05);
         ctx.scale(stampU, stampU);
         ctx.fillStyle = "rgba(47, 168, 138, 0.16)";
-        roundRect(ctx, -74, -18, 148, 34, 6);
+        roundRect(ctx, -76, -16, 152, 32, 6);
         ctx.fill();
         ctx.strokeStyle = PALETTE.mint;
         ctx.lineWidth = 2.2;
         ctx.stroke();
         ctx.fillStyle = PALETTE.mint;
-        ctx.font = '700 13px "JetBrains Mono", monospace';
+        ctx.font = '700 12.5px "JetBrains Mono", monospace';
         ctx.textAlign = "center";
-        ctx.fillText("✓ LEBIH RINGAN", 0, 5);
+        ctx.fillText("✓ LEBIH RINGAN", 0, 4);
         ctx.restore();
       }
       ctx.restore();

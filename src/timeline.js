@@ -100,10 +100,10 @@ const CAM_KEYS = [
   { t: 34.3, pos: [1.8, 3.5, 26.5],   target: [1.65, 2.25, 0.0], zoom: 1.18 },
 
   // S4: SIGNATURE SHOT — Crane lifts cube up -> heroic 3/4 orbit around steel origami!
-  { t: 35.8, pos: [9.2, 8.6, 23.8],   target: [-0.35, 4.35, 0.0], zoom: 1.32 },
-  { t: 38.6, pos: [10.8, 9.4, 23.2],  target: [-0.35, 5.15, 0.0], zoom: 1.46 },
-  { t: 43.2, pos: [14.8, 10.6, 21.6], target: [-0.35, 5.10, 0.0], zoom: 1.38 },
-  { t: 47.2, pos: [13.2, 10.2, 22.2], target: [-0.35, 4.85, 0.0], zoom: 1.34 },
+  { t: 35.8, pos: [9.2, 8.8, 23.8],   target: [-0.35, 4.55, 0.0], zoom: 1.30 },
+  { t: 38.6, pos: [10.8, 9.8, 23.2],  target: [-0.35, 5.40, 0.0], zoom: 1.42 },
+  { t: 43.2, pos: [14.8, 10.9, 21.6], target: [-0.35, 5.35, 0.0], zoom: 1.34 },
+  { t: 47.2, pos: [13.2, 10.4, 22.2], target: [-0.35, 5.05, 0.0], zoom: 1.32 },
 
   // S5: Hull settles in water + wide enough to see Archimedes scale level out!
   { t: 49.0, pos: [11.6, 9.8, 24.0],  target: [1.35, 2.75, 0.0], zoom: 1.06 },
@@ -164,7 +164,7 @@ export function evaluateTimeline(tRaw) {
 
   // 3. Rear paper cargo ship silhouette glide in S1 (8.0 -> 12.6s) & grand paper waves in S9 (88.7 -> 97.5s)
   const s1ShipVis = smoothstep(7.8, 8.4, t) * (1 - smoothstep(12.0, 12.8, t));
-  const s1ShipX = lerp(-7.8, 7.6, remap(t, 7.8, 12.8));
+  const s1ShipX = lerp(-0.8, 6.9, remap(t, 7.8, 12.8));
   const wavesOut = Math.max(
     s1ShipVis * 0.45,
     easeOutBack(remap(t, 88.8, 91.6), 1.0)
@@ -263,13 +263,13 @@ export function evaluateTimeline(tRaw) {
       displacedTons = 1.3;
     } else if (t < 37.55) {
       const liftU = easeInOutCubic(remap(t, 35.45, 37.55));
-      heroY = lerp(tankFloorBlockY, hangAboveY + 0.10, liftU);
+      heroY = lerp(tankFloorBlockY, hangAboveY + 0.42, liftU);
       displacedTons = 1.3 * (1 - smoothstep(35.85, 36.75, t));
       craneCableAttach = true;
       magnetOn = true;
     } else {
-      // Hovering majestically during hush & steel origami transformation
-      heroY = hangAboveY + 0.10 + Math.sin((t - 37.55) * 1.5) * 0.04;
+      // Hovering cleanly above tank rim (y ~ 5.57, zero rim clipping during flat origami unfold!)
+      heroY = hangAboveY + 0.42 + Math.sin((t - 37.55) * 1.5) * 0.035;
       heroRoll = Math.sin((t - 38.6) * 1.2) * 0.02 * (1 - origamiMorph * 0.4);
       displacedTons = 0;
       craneCableAttach = true;
@@ -279,7 +279,7 @@ export function evaluateTimeline(tRaw) {
     // S5, S6, S7, S8: Hull lowers onto water -> floats -> loads cargo -> breach test!
     if (t < 49.15) {
       const lowerU = easeInOutCubic(remap(t, 47.90, 49.15));
-      heroY = lerp(hangAboveY + 0.10, hullFloatEmptyY + 0.25, lowerU);
+      heroY = lerp(hangAboveY + 0.42, hullFloatEmptyY + 0.25, lowerU);
       craneCableAttach = true;
       magnetOn = true;
       displacedTons = lerp(0, 4.5, smoothstep(48.75, 49.15, t));
@@ -317,12 +317,12 @@ export function evaluateTimeline(tRaw) {
       }
     }
   } else {
-    // S9: Grand pop-up resolution — ship glides serenely forward on unfolded paper waves
+    // S9: Grand pop-up resolution — ship glides serenely within tank clearance bounds (bow stays well clear of right glass wall!)
     craneCableAttach = false;
     magnetOn = false;
     displacedTons = 16.0;
     const glideU = easeInOutCubic(remap(t, 89.2, 97.5));
-    heroX = LAYOUT.TANK_X + lerp(0, 1.35, glideU);
+    heroX = LAYOUT.TANK_X + lerp(-0.18, 0.36, glideU);
     const waterRise = 16.0 * 0.074;
     heroY = LAYOUT.WATER_BASE_Y + waterRise + 0.18 - 3 * 0.068 + Math.sin(t * 2.1) * 0.032;
     heroRoll = Math.sin(t * 1.6) * 0.025;
@@ -352,7 +352,7 @@ export function evaluateTimeline(tRaw) {
     const activeDrop = cargoDropTimes.find((dt) => Math.abs(t - dt) < 0.75);
     if (activeDrop !== undefined) {
       const dip = 1 - Math.abs(t - (activeDrop - 0.18)) / 0.72;
-      cableEndY = lerp(LAYOUT.CRANE_BOOM_Y - 1.15, heroY + 1.35, clamp(dip, 0, 1));
+      cableEndY = lerp(LAYOUT.CRANE_BOOM_Y - 0.85, heroY + 1.58, clamp(dip, 0, 1));
     }
   } else if (t >= 17.05 && t < 35.0) {
     // Retract cleanly after dropping solid cube

@@ -74,7 +74,7 @@ jobs:
         run: node scripts/still.mjs . --plan out/qa/plan.json --angle swiftshader
 
       - name: Render 2x2 style-ref.jpg
-        if: inputs.mode == 'style-ref'
+        if: inputs.mode == 'style-ref' || inputs.mode == 'qa'
         run: |
           node scripts/still.mjs . ${{ inputs.style_ref_times }} \
             --size 1280x720 --scale 0.75 --sheet style-ref.jpg --angle swiftshader
