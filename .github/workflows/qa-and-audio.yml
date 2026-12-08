@@ -40,8 +40,9 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-cinecode-
 
-      - name: Install Node dependencies & Playwright Chromium
+      - name: Install FFmpeg, Node dependencies & Playwright Chromium
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           npm install --no-audit --no-fund
           npx playwright-core install chromium-headless-shell
           node scripts/sync-fonts.mjs

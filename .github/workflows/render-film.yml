@@ -48,6 +48,7 @@ jobs:
 
       - name: Install dependencies
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           npm install --no-audit --no-fund
           npx playwright-core install chromium-headless-shell
           node scripts/sync-fonts.mjs
@@ -121,8 +122,9 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-cinecode-
 
-      - name: Install Node deps & Chromium
+      - name: Install FFmpeg, Node deps & Chromium
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           npm install --no-audit --no-fund
           npx playwright-core install chromium-headless-shell
           node scripts/sync-fonts.mjs
@@ -160,12 +162,15 @@ jobs:
 
       - name: Concatenate chunks, two-pass loudnorm (-14 LUFS) & mux once
         run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           mkdir -p out
           find artifacts -name "chunk_*.mp4" | sort | sed "s|^|file '$PWD/|" | sed "s|$|'|" > out/chunks.txt
           cat out/chunks.txt
           ffmpeg -y -loglevel error -f concat -safe 0 -i out/chunks.txt -c copy -movflags +faststart out/video_only.mp4
 
-          AUDIO_IN="artifacts/bundle-audio/mix.wav"
+          AUDIO_IN=$(find artifacts -name "mix.wav" | head -n 1)
+          MIX_LOG=$(find artifacts -name "mix-log.txt" | head -n 1)
+          cp "$MIX_LOG" out/mix-log.txt
           LN_JSON=$(ffmpeg -hide_banner -i "$AUDIO_IN" -af "loudnorm=I=-14:TP=-1.0:LRA=11:print_format=json" -f null - 2>&1 | awk '/\{/{flag=1} flag{print} /\}/{flag=0}')
           echo "$LN_JSON"
 
@@ -188,7 +193,7 @@ jobs:
         run: |
           {
             echo "=== MIX LOG ==="
-            cat artifacts/bundle-audio/mix-log.txt
+            cat out/mix-log.txt
             echo ""
             echo "=== FFPROBE ==="
             ffprobe -v error -show_entries format=duration,size \
@@ -209,4 +214,4 @@ jobs:
           path: |
             out/film.mp4
             out/verify.txt
-            artifacts/bundle-audio/mix-log.txt
+            out/mix-log.txt
