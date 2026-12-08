@@ -1,0 +1,57 @@
+{
+  "items": [
+    {
+      "id": "water_plunge",
+      "url": "https://cdn.freesound.org/previews/243/243519_1146698-hq.mp3",
+      "fallbackQuery": "water splash",
+      "trim": "0:3.2",
+      "out": "assets/sfx/water_plunge.wav"
+    },
+    {
+      "id": "water_drip",
+      "url": "https://cdn.freesound.org/previews/391/391943_6450069-hq.mp3",
+      "fallbackQuery": "water splash",
+      "trim": "0:2.6",
+      "out": "assets/sfx/water_drip.wav"
+    },
+    {
+      "id": "water_bubbles",
+      "url": "https://cdn.freesound.org/previews/173/173439_910681-hq.mp3",
+      "fallbackQuery": "bubbles water",
+      "trim": "0:4.2",
+      "out": "assets/sfx/water_bubbles.wav"
+    },
+    {
+      "id": "paper_fold_1",
+      "url": "https://cdn.freesound.org/previews/68/68224_970021-hq.mp3",
+      "fallbackQuery": "paper fold",
+      "out": "assets/sfx/paper_fold_1.wav"
+    },
+    {
+      "id": "paper_fold_2",
+      "url": "https://cdn.freesound.org/previews/68/68221_970021-hq.mp3",
+      "fallbackQuery": "paper fold",
+      "out": "assets/sfx/paper_fold_2.wav"
+    },
+    {
+      "id": "metal_clank",
+      "url": "https://cdn.freesound.org/previews/682/682148_10938187-hq.mp3",
+      "fallbackQuery": "metal clank",
+      "out": "assets/sfx/metal_clank.wav"
+    },
+    {
+      "id": "metal_ring",
+      "url": "https://cdn.freesound.org/previews/486/486284_2524442-hq.mp3",
+      "fallbackQuery": "metal clank",
+      "trim": "0:1.8",
+      "out": "assets/sfx/metal_ring.wav"
+    },
+    {
+      "id": "ocean_gentle",
+      "url": "https://cdn.freesound.org/previews/517/517945_6089496-hq.mp3",
+      "fallbackQuery": "ocean waves calm",
+      "trim": "0:32",
+      "out": "assets/sfx/ocean_gentle.wav"
+    }
+  ]
+}

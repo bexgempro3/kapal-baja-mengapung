@@ -1,0 +1,13 @@
+{
+  "name": "kapal-baja-mengapung",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fontsource/fraunces": "^5.1.0",
+    "@fontsource/jetbrains-mono": "^5.1.0",
+    "@fontsource/plus-jakarta-sans": "^5.1.0",
+    "playwright-core": "^1.52.0",
+    "three": "^0.176.0"
+  }
+}

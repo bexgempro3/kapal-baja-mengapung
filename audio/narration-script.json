@@ -1,0 +1,43 @@
+{
+  "voice": "Charon",
+  "lang": "id",
+  "defaultStyle": "calm, clear, informative Indonesian science explainer",
+  "scenes": [
+    {
+      "text": "Baja padat hampir delapan kali lebih berat dari air. <short pause> Satu baut kecil langsung tenggelam, sementara kapal raksasa justru meluncur tenang di samudra.",
+      "style": "calm, curious Indonesian science narrator"
+    },
+    {
+      "text": "Lihat balok baja sepuluh ton ini. <short pause> Ukurannya sempit. Begitu jatuh ke tangki, air yang tersingkir cuma satu koma tiga ton, sehingga balok langsung karam.",
+      "style": "clear, observational Indonesian explainer"
+    },
+    {
+      "text": "Prinsip Archimedes menjelaskannya. <short pause> Air mendorong setiap benda ke atas dengan gaya apung yang besarnya persis sama seperti berat air yang dipindahkan.",
+      "style": "clear, measured Indonesian science narrator"
+    },
+    {
+      "text": "Sekarang gunakan baja sepuluh ton yang sama. <long pause> Pelatnya kita bentangkan menjadi lambung cekung yang lebar. Ruang udara di dalamnya memperbesar volume total berkali-kali lipat.",
+      "style": "engaged, steady Indonesian science explainer"
+    },
+    {
+      "text": "Saat menyentuh permukaan, lambung lebar ini langsung mendesak sepuluh ton air. <short pause> Berat kapal dan dorongan air bertemu di titik sama—kapal mengapung mantap.",
+      "style": "clear, assured Indonesian science narrator"
+    },
+    {
+      "text": "Bajanya tetap seberat dulu. Yang berubah adalah massa jenis rata-rata gabungan baja dan udara, kini jauh lebih rendah dari air.",
+      "style": "crisp, analytical Indonesian explainer"
+    },
+    {
+      "text": "Ketika kontainer dimuat, kapal turun lebih dalam untuk memindahkan air tambahan. <short pause> Garis Plimsoll di lambung menandai batas aman agar cadangan udara tetap cukup.",
+      "style": "clear, informative Indonesian explainer"
+    },
+    {
+      "text": "Jika lambung bocor dan air memenuhi rongga udara, kapal akan tenggelam. <short pause> Sekat kedap air mengunci kebocoran di satu ruang saja agar kapal bertahan.",
+      "style": "serious, focused Indonesian science narrator"
+    },
+    {
+      "text": "Dengan memberi ruang di dalam baja, kapal membiarkan air sendiri yang menopang seluruh bebannya.",
+      "style": "warm, resonant concluding Indonesian narrator"
+    }
+  ]
+}

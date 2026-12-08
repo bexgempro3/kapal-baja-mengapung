@@ -1,0 +1,23 @@
+{
+  "lookdev": {
+    "out": "out/lookdev",
+    "frames": [4.2, 19.6, 42.4, 75.5]
+  },
+  "assets": [
+    {
+      "asset": "steelOrigami",
+      "sheet": "out/lookdev/assets-steelOrigami.jpg",
+      "views": ["front", "three-quarter", "side", "detail"]
+    },
+    {
+      "asset": "gantryCrane",
+      "sheet": "out/lookdev/assets-gantryCrane.jpg",
+      "views": ["front", "three-quarter", "side", "detail"]
+    },
+    {
+      "asset": "archimedesScale",
+      "sheet": "out/lookdev/assets-archimedesScale.jpg",
+      "views": ["front", "three-quarter", "side", "detail"]
+    }
+  ]
+}

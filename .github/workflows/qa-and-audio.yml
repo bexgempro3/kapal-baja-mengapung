@@ -1,0 +1,93 @@
+name: QA & Audio Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Build mode: lookdev, audio, qa, style-ref, or qa-and-audio"
+        required: true
+        default: "lookdev"
+        type: choice
+        options:
+          - lookdev
+          - audio
+          - qa
+          - style-ref
+          - qa-and-audio
+      style_ref_times:
+        description: "4 timestamps for 2x2 style-ref.jpg (space separated)"
+        required: false
+        default: "6.0 34.0 43.0 80.5"
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Cache npm and Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.npm
+            ~/.cache/ms-playwright
+            .sfx-cache
+          key: ${{ runner.os }}-cinecode-${{ hashFiles('package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-cinecode-
+
+      - name: Install Node dependencies & Playwright Chromium
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright-core install chromium-headless-shell
+          node scripts/sync-fonts.mjs
+
+      - name: Setup Python for audio mix
+        if: inputs.mode == 'audio' || inputs.mode == 'qa-and-audio'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python DSP dependencies
+        if: inputs.mode == 'audio' || inputs.mode == 'qa-and-audio'
+        run: pip install --quiet numpy scipy soundfile
+
+      - name: Run Look-Dev & Asset QA
+        if: inputs.mode == 'lookdev'
+        run: node scripts/still.mjs . --plan out/lookdev/plan.json --angle swiftshader
+
+      - name: Fetch CC0 SFX, export events & build audio mix
+        if: inputs.mode == 'audio' || inputs.mode == 'qa-and-audio'
+        run: |
+          node scripts/fetch-sfx.mjs audio/sfx-manifest.json
+          node scripts/events.mjs . --out audio/events.json --angle swiftshader
+          python3 audio/mix.py | tee audio/mix-log.txt
+
+      - name: Run Contact-Sheet QA
+        if: inputs.mode == 'qa' || inputs.mode == 'qa-and-audio'
+        run: node scripts/still.mjs . --plan out/qa/plan.json --angle swiftshader
+
+      - name: Render 2x2 style-ref.jpg
+        if: inputs.mode == 'style-ref'
+        run: |
+          node scripts/still.mjs . ${{ inputs.style_ref_times }} \
+            --size 1280x720 --scale 0.75 --sheet style-ref.jpg --angle swiftshader
+
+      - name: Upload QA & Audio Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-${{ inputs.mode }}
+          retention-days: 1
+          if-no-files-found: warn
+          path: |
+            out/lookdev/*.jpg
+            out/qa/*.jpg
+            style-ref.jpg
+            audio/events.json
+            audio/mix-log.txt
+            audio/mix.wav

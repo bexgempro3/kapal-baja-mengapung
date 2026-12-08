@@ -1,0 +1,1721 @@
+{
+  "model": "whisper-large-v3",
+  "duration": 93.710000128,
+  "text": " Baja padat hampir 8 kali lebih berat dari air. Satu baut kecil langsung tenggelam. Sementara kapal raksasa justru meluncur tenang di samudera. Lihat balok baja 10 ton ini. Ukurannya sempit. Begitu jatuh ke tangki, air yang tersingkir cuma 1,3 ton. Sehingga balok langsung karam. Prinsip Archimedes menjelaskannya. Air mendorong setiap benda ke atas dengan gaya apung yang besarnya persis sama seperti berat air yang dipindahkan Sekarang gunakan baja 10 ton yang sama Pelatnya kita bentangkan menjadi lambung cekung yang lebar Ruang udara di dalamnya memperbesar volume total berkali-kali lipat Saat menyentuh permukaan, lambung lebar ini langsung mendesak 10 ton air Berat kapal dan dorongan air bertemu di titik sama Kapal mengapung mantap Bajanya tetap seberat dulu Yang berubah adalah masa jenis rata-rata gabungan baja dan udara Kini jauh lebih rendah dari air Ketika kontainer dimuat, kapal turun lebih dalam untuk memindahkan air tambahan Garis Plimsoll di lambung menandai batas aman agar cadangan udara tetap cukup Jika lambung bocor dan air memenuhi rongga udara Kapal akan tenggelam Sekat kedap air mengunci kebocoran di satu ruang saja agar kapal bertahan Dengan memberi ruang di dalam baja, kapal membiarkan air sendiri yang menopang seluruh bebannya",
+  "words": [
+    {
+      "word": "Baja",
+      "start": 0,
+      "end": 0.38
+    },
+    {
+      "word": "padat",
+      "start": 0.38,
+      "end": 0.92
+    },
+    {
+      "word": "hampir",
+      "start": 0.92,
+      "end": 1.64
+    },
+    {
+      "word": "8",
+      "start": 1.64,
+      "end": 2.14
+    },
+    {
+      "word": "kali",
+      "start": 2.14,
+      "end": 2.46
+    },
+    {
+      "word": "lebih",
+      "start": 2.46,
+      "end": 2.68
+    },
+    {
+      "word": "berat",
+      "start": 2.68,
+      "end": 2.94
+    },
+    {
+      "word": "dari",
+      "start": 2.94,
+      "end": 3.14
+    },
+    {
+      "word": "air.",
+      "start": 3.14,
+      "end": 3.94
+    },
+    {
+      "word": "Satu",
+      "start": 4.36,
+      "end": 4.62
+    },
+    {
+      "word": "baut",
+      "start": 4.62,
+      "end": 4.78
+    },
+    {
+      "word": "kecil",
+      "start": 4.78,
+      "end": 5.26
+    },
+    {
+      "word": "langsung",
+      "start": 5.26,
+      "end": 5.76
+    },
+    {
+      "word": "tenggelam.",
+      "start": 5.76,
+      "end": 6.22
+    },
+    {
+      "word": "Sementara",
+      "start": 7.16,
+      "end": 7.58
+    },
+    {
+      "word": "kapal",
+      "start": 7.58,
+      "end": 7.94
+    },
+    {
+      "word": "raksasa",
+      "start": 7.94,
+      "end": 8.58
+    },
+    {
+      "word": "justru",
+      "start": 8.58,
+      "end": 9.44
+    },
+    {
+      "word": "meluncur",
+      "start": 9.44,
+      "end": 9.82
+    },
+    {
+      "word": "tenang",
+      "start": 9.82,
+      "end": 10.1
+    },
+    {
+      "word": "di",
+      "start": 10.1,
+      "end": 10.26
+    },
+    {
+      "word": "samudera.",
+      "start": 10.26,
+      "end": 10.7
+    },
+    {
+      "word": "Lihat",
+      "start": 12.2,
+      "end": 12.4
+    },
+    {
+      "word": "balok",
+      "start": 12.4,
+      "end": 12.68
+    },
+    {
+      "word": "baja",
+      "start": 12.68,
+      "end": 13
+    },
+    {
+      "word": "10",
+      "start": 13,
+      "end": 13.36
+    },
+    {
+      "word": "ton",
+      "start": 13.36,
+      "end": 13.5
+    },
+    {
+      "word": "ini.",
+      "start": 13.5,
+      "end": 13.74
+    },
+    {
+      "word": "Ukurannya",
+      "start": 14.74,
+      "end": 15.02
+    },
+    {
+      "word": "sempit.",
+      "start": 15.02,
+      "end": 15.38
+    },
+    {
+      "word": "Begitu",
+      "start": 16.26,
+      "end": 16.46
+    },
+    {
+      "word": "jatuh",
+      "start": 16.46,
+      "end": 16.72
+    },
+    {
+      "word": "ke",
+      "start": 16.72,
+      "end": 16.9
+    },
+    {
+      "word": "tangki,",
+      "start": 16.9,
+      "end": 17.96
+    },
+    {
+      "word": "air",
+      "start": 17.96,
+      "end": 18.06
+    },
+    {
+      "word": "yang",
+      "start": 18.06,
+      "end": 18.22
+    },
+    {
+      "word": "tersingkir",
+      "start": 18.22,
+      "end": 18.68
+    },
+    {
+      "word": "cuma",
+      "start": 18.68,
+      "end": 19
+    },
+    {
+      "word": "1,3",
+      "start": 19,
+      "end": 19.62
+    },
+    {
+      "word": "ton.",
+      "start": 19.62,
+      "end": 20.42
+    },
+    {
+      "word": "Sehingga",
+      "start": 20.8,
+      "end": 21.08
+    },
+    {
+      "word": "balok",
+      "start": 21.08,
+      "end": 21.36
+    },
+    {
+      "word": "langsung",
+      "start": 21.36,
+      "end": 21.64
+    },
+    {
+      "word": "karam.",
+      "start": 21.64,
+      "end": 22
+    },
+    {
+      "word": "Prinsip",
+      "start": 23.26,
+      "end": 23.64
+    },
+    {
+      "word": "Archimedes",
+      "start": 23.64,
+      "end": 24.32
+    },
+    {
+      "word": "menjelaskannya.",
+      "start": 24.32,
+      "end": 25.02
+    },
+    {
+      "word": "Air",
+      "start": 25.02,
+      "end": 26.44
+    },
+    {
+      "word": "mendorong",
+      "start": 26.44,
+      "end": 27.1
+    },
+    {
+      "word": "setiap",
+      "start": 27.1,
+      "end": 27.44
+    },
+    {
+      "word": "benda",
+      "start": 27.44,
+      "end": 27.74
+    },
+    {
+      "word": "ke",
+      "start": 27.74,
+      "end": 27.92
+    },
+    {
+      "word": "atas",
+      "start": 27.92,
+      "end": 28.38
+    },
+    {
+      "word": "dengan",
+      "start": 28.38,
+      "end": 28.98
+    },
+    {
+      "word": "gaya",
+      "start": 28.98,
+      "end": 29.3
+    },
+    {
+      "word": "apung",
+      "start": 29.3,
+      "end": 29.62
+    },
+    {
+      "word": "yang",
+      "start": 29.62,
+      "end": 29.8
+    },
+    {
+      "word": "besarnya",
+      "start": 29.8,
+      "end": 30.2
+    },
+    {
+      "word": "persis",
+      "start": 30.2,
+      "end": 30.82
+    },
+    {
+      "word": "sama",
+      "start": 30.82,
+      "end": 31.2
+    },
+    {
+      "word": "seperti",
+      "start": 31.2,
+      "end": 31.74
+    },
+    {
+      "word": "berat",
+      "start": 31.74,
+      "end": 32.08
+    },
+    {
+      "word": "air",
+      "start": 32.08,
+      "end": 32.32
+    },
+    {
+      "word": "yang",
+      "start": 32.32,
+      "end": 32.54
+    },
+    {
+      "word": "dipindahkan",
+      "start": 32.54,
+      "end": 33.1
+    },
+    {
+      "word": "Sekarang",
+      "start": 34.36,
+      "end": 34.88
+    },
+    {
+      "word": "gunakan",
+      "start": 34.88,
+      "end": 35.56
+    },
+    {
+      "word": "baja",
+      "start": 35.56,
+      "end": 35.96
+    },
+    {
+      "word": "10",
+      "start": 35.96,
+      "end": 36.3
+    },
+    {
+      "word": "ton",
+      "start": 36.3,
+      "end": 36.46
+    },
+    {
+      "word": "yang",
+      "start": 36.46,
+      "end": 36.62
+    },
+    {
+      "word": "sama",
+      "start": 36.62,
+      "end": 36.88
+    },
+    {
+      "word": "Pelatnya",
+      "start": 37.9,
+      "end": 38.52
+    },
+    {
+      "word": "kita",
+      "start": 38.52,
+      "end": 38.96
+    },
+    {
+      "word": "bentangkan",
+      "start": 38.96,
+      "end": 39.46
+    },
+    {
+      "word": "menjadi",
+      "start": 39.46,
+      "end": 39.82
+    },
+    {
+      "word": "lambung",
+      "start": 39.82,
+      "end": 40.16
+    },
+    {
+      "word": "cekung",
+      "start": 40.16,
+      "end": 40.6
+    },
+    {
+      "word": "yang",
+      "start": 40.6,
+      "end": 40.8
+    },
+    {
+      "word": "lebar",
+      "start": 40.8,
+      "end": 41.16
+    },
+    {
+      "word": "Ruang",
+      "start": 42.12,
+      "end": 42.4
+    },
+    {
+      "word": "udara",
+      "start": 42.4,
+      "end": 42.74
+    },
+    {
+      "word": "di",
+      "start": 42.74,
+      "end": 42.92
+    },
+    {
+      "word": "dalamnya",
+      "start": 42.92,
+      "end": 43.38
+    },
+    {
+      "word": "memperbesar",
+      "start": 43.38,
+      "end": 44.14
+    },
+    {
+      "word": "volume",
+      "start": 44.14,
+      "end": 44.44
+    },
+    {
+      "word": "total",
+      "start": 44.44,
+      "end": 44.82
+    },
+    {
+      "word": "berkali-kali",
+      "start": 44.82,
+      "end": 45.6
+    },
+    {
+      "word": "lipat",
+      "start": 45.6,
+      "end": 46
+    },
+    {
+      "word": "Saat",
+      "start": 47.2,
+      "end": 47.5
+    },
+    {
+      "word": "menyentuh",
+      "start": 47.5,
+      "end": 47.8
+    },
+    {
+      "word": "permukaan,",
+      "start": 47.8,
+      "end": 49.06
+    },
+    {
+      "word": "lambung",
+      "start": 49.06,
+      "end": 49.38
+    },
+    {
+      "word": "lebar",
+      "start": 49.38,
+      "end": 49.84
+    },
+    {
+      "word": "ini",
+      "start": 49.84,
+      "end": 50.2
+    },
+    {
+      "word": "langsung",
+      "start": 50.2,
+      "end": 50.78
+    },
+    {
+      "word": "mendesak",
+      "start": 50.78,
+      "end": 51.18
+    },
+    {
+      "word": "10",
+      "start": 51.18,
+      "end": 51.54
+    },
+    {
+      "word": "ton",
+      "start": 51.54,
+      "end": 51.72
+    },
+    {
+      "word": "air",
+      "start": 51.72,
+      "end": 51.96
+    },
+    {
+      "word": "Berat",
+      "start": 53.1,
+      "end": 53.42
+    },
+    {
+      "word": "kapal",
+      "start": 53.42,
+      "end": 53.8
+    },
+    {
+      "word": "dan",
+      "start": 53.8,
+      "end": 54
+    },
+    {
+      "word": "dorongan",
+      "start": 54,
+      "end": 54.4
+    },
+    {
+      "word": "air",
+      "start": 54.4,
+      "end": 54.54
+    },
+    {
+      "word": "bertemu",
+      "start": 54.54,
+      "end": 54.98
+    },
+    {
+      "word": "di",
+      "start": 54.98,
+      "end": 55.2
+    },
+    {
+      "word": "titik",
+      "start": 55.2,
+      "end": 55.44
+    },
+    {
+      "word": "sama",
+      "start": 55.44,
+      "end": 55.74
+    },
+    {
+      "word": "Kapal",
+      "start": 56.42,
+      "end": 56.9
+    },
+    {
+      "word": "mengapung",
+      "start": 56.9,
+      "end": 57.4
+    },
+    {
+      "word": "mantap",
+      "start": 57.4,
+      "end": 57.8
+    },
+    {
+      "word": "Bajanya",
+      "start": 58.88,
+      "end": 59.4
+    },
+    {
+      "word": "tetap",
+      "start": 59.4,
+      "end": 59.76
+    },
+    {
+      "word": "seberat",
+      "start": 59.76,
+      "end": 60.08
+    },
+    {
+      "word": "dulu",
+      "start": 60.08,
+      "end": 60.34
+    },
+    {
+      "word": "Yang",
+      "start": 60.2,
+      "end": 61.28
+    },
+    {
+      "word": "berubah",
+      "start": 61.28,
+      "end": 61.62
+    },
+    {
+      "word": "adalah",
+      "start": 61.62,
+      "end": 61.98
+    },
+    {
+      "word": "masa",
+      "start": 61.98,
+      "end": 62.44
+    },
+    {
+      "word": "jenis",
+      "start": 62.44,
+      "end": 62.74
+    },
+    {
+      "word": "rata-rata",
+      "start": 62.74,
+      "end": 63.22
+    },
+    {
+      "word": "gabungan",
+      "start": 63.22,
+      "end": 63.74
+    },
+    {
+      "word": "baja",
+      "start": 63.74,
+      "end": 64.02
+    },
+    {
+      "word": "dan",
+      "start": 64.02,
+      "end": 64.36
+    },
+    {
+      "word": "udara",
+      "start": 64.36,
+      "end": 64.78
+    },
+    {
+      "word": "Kini",
+      "start": 65.4,
+      "end": 65.68
+    },
+    {
+      "word": "jauh",
+      "start": 65.68,
+      "end": 66.04
+    },
+    {
+      "word": "lebih",
+      "start": 66.04,
+      "end": 66.22
+    },
+    {
+      "word": "rendah",
+      "start": 66.22,
+      "end": 66.46
+    },
+    {
+      "word": "dari",
+      "start": 66.46,
+      "end": 66.68
+    },
+    {
+      "word": "air",
+      "start": 66.68,
+      "end": 66.94
+    },
+    {
+      "word": "Ketika",
+      "start": 67.56,
+      "end": 67.96
+    },
+    {
+      "word": "kontainer",
+      "start": 67.96,
+      "end": 68.42
+    },
+    {
+      "word": "dimuat,",
+      "start": 68.42,
+      "end": 69.3
+    },
+    {
+      "word": "kapal",
+      "start": 69.3,
+      "end": 69.64
+    },
+    {
+      "word": "turun",
+      "start": 69.64,
+      "end": 70.02
+    },
+    {
+      "word": "lebih",
+      "start": 70.02,
+      "end": 70.2
+    },
+    {
+      "word": "dalam",
+      "start": 70.2,
+      "end": 70.48
+    },
+    {
+      "word": "untuk",
+      "start": 70.48,
+      "end": 70.8
+    },
+    {
+      "word": "memindahkan",
+      "start": 70.8,
+      "end": 71.34
+    },
+    {
+      "word": "air",
+      "start": 71.34,
+      "end": 71.64
+    },
+    {
+      "word": "tambahan",
+      "start": 71.64,
+      "end": 72.14
+    },
+    {
+      "word": "Garis",
+      "start": 72.86,
+      "end": 73.24
+    },
+    {
+      "word": "Plimsoll",
+      "start": 73.24,
+      "end": 73.8
+    },
+    {
+      "word": "di",
+      "start": 73.8,
+      "end": 73.98
+    },
+    {
+      "word": "lambung",
+      "start": 73.98,
+      "end": 74.26
+    },
+    {
+      "word": "menandai",
+      "start": 74.26,
+      "end": 74.68
+    },
+    {
+      "word": "batas",
+      "start": 74.68,
+      "end": 75.04
+    },
+    {
+      "word": "aman",
+      "start": 75.04,
+      "end": 75.42
+    },
+    {
+      "word": "agar",
+      "start": 75.42,
+      "end": 76.1
+    },
+    {
+      "word": "cadangan",
+      "start": 76.1,
+      "end": 76.46
+    },
+    {
+      "word": "udara",
+      "start": 76.46,
+      "end": 76.78
+    },
+    {
+      "word": "tetap",
+      "start": 76.78,
+      "end": 77.02
+    },
+    {
+      "word": "cukup",
+      "start": 77.02,
+      "end": 77.34
+    },
+    {
+      "word": "Jika",
+      "start": 78.26,
+      "end": 78.52
+    },
+    {
+      "word": "lambung",
+      "start": 78.52,
+      "end": 78.78
+    },
+    {
+      "word": "bocor",
+      "start": 78.78,
+      "end": 79.1
+    },
+    {
+      "word": "dan",
+      "start": 79.1,
+      "end": 79.34
+    },
+    {
+      "word": "air",
+      "start": 79.34,
+      "end": 79.78
+    },
+    {
+      "word": "memenuhi",
+      "start": 79.78,
+      "end": 80.24
+    },
+    {
+      "word": "rongga",
+      "start": 80.24,
+      "end": 80.42
+    },
+    {
+      "word": "udara",
+      "start": 80.42,
+      "end": 80.82
+    },
+    {
+      "word": "Kapal",
+      "start": 80.84,
+      "end": 81.54
+    },
+    {
+      "word": "akan",
+      "start": 81.54,
+      "end": 81.74
+    },
+    {
+      "word": "tenggelam",
+      "start": 81.74,
+      "end": 82.22
+    },
+    {
+      "word": "Sekat",
+      "start": 83.02,
+      "end": 83.4
+    },
+    {
+      "word": "kedap",
+      "start": 83.4,
+      "end": 83.6
+    },
+    {
+      "word": "air",
+      "start": 83.6,
+      "end": 83.92
+    },
+    {
+      "word": "mengunci",
+      "start": 83.92,
+      "end": 84.38
+    },
+    {
+      "word": "kebocoran",
+      "start": 84.38,
+      "end": 84.94
+    },
+    {
+      "word": "di",
+      "start": 84.94,
+      "end": 85.06
+    },
+    {
+      "word": "satu",
+      "start": 85.06,
+      "end": 85.38
+    },
+    {
+      "word": "ruang",
+      "start": 85.38,
+      "end": 85.62
+    },
+    {
+      "word": "saja",
+      "start": 85.62,
+      "end": 85.94
+    },
+    {
+      "word": "agar",
+      "start": 85.94,
+      "end": 86.58
+    },
+    {
+      "word": "kapal",
+      "start": 86.58,
+      "end": 86.86
+    },
+    {
+      "word": "bertahan",
+      "start": 86.86,
+      "end": 87.28
+    },
+    {
+      "word": "Dengan",
+      "start": 88.22,
+      "end": 88.52
+    },
+    {
+      "word": "memberi",
+      "start": 88.52,
+      "end": 88.84
+    },
+    {
+      "word": "ruang",
+      "start": 88.84,
+      "end": 89.12
+    },
+    {
+      "word": "di",
+      "start": 89.12,
+      "end": 89.32
+    },
+    {
+      "word": "dalam",
+      "start": 89.32,
+      "end": 89.5
+    },
+    {
+      "word": "baja,",
+      "start": 89.5,
+      "end": 90.36
+    },
+    {
+      "word": "kapal",
+      "start": 90.36,
+      "end": 90.62
+    },
+    {
+      "word": "membiarkan",
+      "start": 90.62,
+      "end": 91.04
+    },
+    {
+      "word": "air",
+      "start": 91.04,
+      "end": 91.42
+    },
+    {
+      "word": "sendiri",
+      "start": 91.42,
+      "end": 91.82
+    },
+    {
+      "word": "yang",
+      "start": 91.82,
+      "end": 92.06
+    },
+    {
+      "word": "menopang",
+      "start": 92.06,
+      "end": 92.44
+    },
+    {
+      "word": "seluruh",
+      "start": 92.44,
+      "end": 92.98
+    },
+    {
+      "word": "bebannya",
+      "start": 92.98,
+      "end": 93.42
+    }
+  ],
+  "segments": [
+    {
+      "id": 0,
+      "seek": 0,
+      "start": 0,
+      "end": 3.46,
+      "text": " Baja padat hampir 8 kali lebih berat dari air.",
+      "tokens": [
+        50365,
+        363,
+        12908,
+        6887,
+        267,
+        324,
+        2455,
+        347,
+        1649,
+        41690,
+        20451,
+        5948,
+        267,
+        15597,
+        1988,
+        13,
+        50538
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.13642564,
+      "compression_ratio": 1.4537038,
+      "no_speech_prob": 0.0024909973
+    },
+    {
+      "id": 1,
+      "seek": 0,
+      "start": 4.3399997,
+      "end": 6.2,
+      "text": " Satu baut kecil langsung tenggelam.",
+      "tokens": [
+        50582,
+        5344,
+        84,
+        272,
+        1375,
+        803,
+        3208,
+        2265,
+        32052,
+        10370,
+        10345,
+        335,
+        13,
+        50675
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.13642564,
+      "compression_ratio": 1.4537038,
+      "no_speech_prob": 0.0024909973
+    },
+    {
+      "id": 2,
+      "seek": 0,
+      "start": 7.1,
+      "end": 10.7,
+      "text": " Sementara kapal raksasa justru meluncur tenang di samudera.",
+      "tokens": [
+        50720,
+        318,
+        1712,
+        2419,
+        13816,
+        304,
+        367,
+        5461,
+        9994,
+        445,
+        894,
+        4795,
+        409,
+        14112,
+        2064,
+        656,
+        1026,
+        3247,
+        532,
+        1663,
+        13,
+        50900
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.13642564,
+      "compression_ratio": 1.4537038,
+      "no_speech_prob": 0.0024909973
+    },
+    {
+      "id": 3,
+      "seek": 0,
+      "start": 12.179999,
+      "end": 13.759999,
+      "text": " Lihat balok baja 10 ton ini.",
+      "tokens": [
+        50974,
+        441,
+        41650,
+        3119,
+        453,
+        49427,
+        1266,
+        2952,
+        7408,
+        13,
+        51053
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.13642564,
+      "compression_ratio": 1.4537038,
+      "no_speech_prob": 0.0024909973
+    },
+    {
+      "id": 4,
+      "seek": 0,
+      "start": 14.679999,
+      "end": 15.44,
+      "text": " Ukurannya sempit.",
+      "tokens": [
+        51099,
+        9816,
+        374,
+        24225,
+        369,
+        2455,
+        270,
+        13,
+        51137
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.13642564,
+      "compression_ratio": 1.4537038,
+      "no_speech_prob": 0.0024909973
+    },
+    {
+      "id": 5,
+      "seek": 0,
+      "start": 16.22,
+      "end": 19.939999,
+      "text": " Begitu jatuh ke tangki, air yang tersingkir cuma 1,3 ton.",
+      "tokens": [
+        51176,
+        879,
+        70,
+        6380,
+        361,
+        267,
+        3232,
+        803,
+        10266,
+        2984,
+        11,
+        1988,
+        5581,
+        256,
+        433,
+        278,
+        74,
+        347,
+        44630,
+        502,
+        11,
+        18,
+        2952,
+        13,
+        51362
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.13642564,
+      "compression_ratio": 1.4537038,
+      "no_speech_prob": 0.0024909973
+    },
+    {
+      "id": 6,
+      "seek": 0,
+      "start": 20.72,
+      "end": 22,
+      "text": " Sehingga balok langsung karam.",
+      "tokens": [
+        51401,
+        1100,
+        571,
+        3680,
+        3119,
+        453,
+        2265,
+        32052,
+        7917,
+        335,
+        13,
+        51465
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.13642564,
+      "compression_ratio": 1.4537038,
+      "no_speech_prob": 0.0024909973
+    },
+    {
+      "id": 7,
+      "seek": 0,
+      "start": 22.859999,
+      "end": 25.019999,
+      "text": " Prinsip Archimedes menjelaskannya.",
+      "tokens": [
+        51508,
+        2114,
+        1292,
+        647,
+        10984,
+        332,
+        48490,
+        1706,
+        73,
+        338,
+        3863,
+        24225,
+        13,
+        51616
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.13642564,
+      "compression_ratio": 1.4537038,
+      "no_speech_prob": 0.0024909973
+    },
+    {
+      "id": 8,
+      "seek": 2502,
+      "start": 25.019999,
+      "end": 33.16,
+      "text": " Air mendorong setiap benda ke atas dengan gaya apung yang besarnya persis sama seperti berat air yang dipindahkan",
+      "tokens": [
+        50365,
+        5774,
+        31161,
+        284,
+        556,
+        992,
+        72,
+        569,
+        272,
+        7639,
+        803,
+        412,
+        296,
+        13877,
+        290,
+        4427,
+        1882,
+        1063,
+        5581,
+        4097,
+        38039,
+        868,
+        271,
+        17768,
+        28693,
+        5948,
+        267,
+        1988,
+        5581,
+        10460,
+        471,
+        545,
+        5225,
+        50772
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.093213886,
+      "compression_ratio": 1.6418605,
+      "no_speech_prob": 0.013633728
+    },
+    {
+      "id": 9,
+      "seek": 2502,
+      "start": 33.16,
+      "end": 36.899998,
+      "text": " Sekarang gunakan baja 10 ton yang sama",
+      "tokens": [
+        50772,
+        24285,
+        289,
+        656,
+        3874,
+        14910,
+        49427,
+        1266,
+        2952,
+        5581,
+        17768,
+        50959
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.093213886,
+      "compression_ratio": 1.6418605,
+      "no_speech_prob": 0.013633728
+    },
+    {
+      "id": 10,
+      "seek": 2502,
+      "start": 36.899998,
+      "end": 41.16,
+      "text": " Pelatnya kita bentangkan menjadi lambung cekung yang lebar",
+      "tokens": [
+        50959,
+        21083,
+        267,
+        7457,
+        8965,
+        14075,
+        656,
+        5225,
+        39964,
+        10097,
+        1063,
+        269,
+        916,
+        1063,
+        5581,
+        476,
+        5356,
+        51172
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.093213886,
+      "compression_ratio": 1.6418605,
+      "no_speech_prob": 0.013633728
+    },
+    {
+      "id": 11,
+      "seek": 2502,
+      "start": 41.16,
+      "end": 46.019997,
+      "text": " Ruang udara di dalamnya memperbesar volume total berkali-kali lipat",
+      "tokens": [
+        51172,
+        15702,
+        656,
+        11727,
+        2419,
+        1026,
+        23063,
+        7457,
+        1334,
+        610,
+        6446,
+        289,
+        5523,
+        3217,
+        5948,
+        74,
+        5103,
+        12,
+        74,
+        5103,
+        8280,
+        267,
+        51415
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.093213886,
+      "compression_ratio": 1.6418605,
+      "no_speech_prob": 0.013633728
+    },
+    {
+      "id": 12,
+      "seek": 2502,
+      "start": 46.739998,
+      "end": 52.019997,
+      "text": " Saat menyentuh permukaan, lambung lebar ini langsung mendesak 10 ton air",
+      "tokens": [
+        51451,
+        6299,
+        267,
+        46975,
+        317,
+        3232,
+        4784,
+        13599,
+        282,
+        11,
+        10097,
+        1063,
+        476,
+        5356,
+        7408,
+        2265,
+        32052,
+        31161,
+        279,
+        514,
+        1266,
+        2952,
+        1988,
+        51715
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.093213886,
+      "compression_ratio": 1.6418605,
+      "no_speech_prob": 0.013633728
+    },
+    {
+      "id": 13,
+      "seek": 5202,
+      "start": 52.02,
+      "end": 55.74,
+      "text": " Berat kapal dan dorongan air bertemu di titik sama",
+      "tokens": [
+        50365,
+        5637,
+        267,
+        13816,
+        304,
+        3277,
+        26313,
+        556,
+        282,
+        1988,
+        50098,
+        37552,
+        1026,
+        3459,
+        1035,
+        17768,
+        50551
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.07874693,
+      "compression_ratio": 1.6666666,
+      "no_speech_prob": 0.007820129
+    },
+    {
+      "id": 14,
+      "seek": 5202,
+      "start": 55.74,
+      "end": 57.9,
+      "text": " Kapal mengapung mantap",
+      "tokens": [
+        50551,
+        21216,
+        304,
+        15330,
+        569,
+        1063,
+        10845,
+        569,
+        50659
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.07874693,
+      "compression_ratio": 1.6666666,
+      "no_speech_prob": 0.007820129
+    },
+    {
+      "id": 15,
+      "seek": 5202,
+      "start": 57.9,
+      "end": 60.36,
+      "text": " Bajanya tetap seberat dulu",
+      "tokens": [
+        50659,
+        363,
+        1805,
+        8791,
+        23319,
+        569,
+        369,
+        607,
+        267,
+        31643,
+        50782
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.07874693,
+      "compression_ratio": 1.6666666,
+      "no_speech_prob": 0.007820129
+    },
+    {
+      "id": 16,
+      "seek": 5202,
+      "start": 60.36,
+      "end": 64.8,
+      "text": " Yang berubah adalah masa jenis rata-rata gabungan baja dan udara",
+      "tokens": [
+        50782,
+        11978,
+        5948,
+        836,
+        545,
+        23555,
+        29216,
+        361,
+        268,
+        271,
+        367,
+        3274,
+        12,
+        81,
+        3274,
+        17964,
+        1063,
+        282,
+        49427,
+        3277,
+        11727,
+        2419,
+        51004
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.07874693,
+      "compression_ratio": 1.6666666,
+      "no_speech_prob": 0.007820129
+    },
+    {
+      "id": 17,
+      "seek": 5202,
+      "start": 64.8,
+      "end": 66.98,
+      "text": " Kini jauh lebih rendah dari air",
+      "tokens": [
+        51004,
+        591,
+        3812,
+        361,
+        1459,
+        71,
+        20451,
+        6125,
+        545,
+        15597,
+        1988,
+        51113
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.07874693,
+      "compression_ratio": 1.6666666,
+      "no_speech_prob": 0.007820129
+    },
+    {
+      "id": 18,
+      "seek": 5202,
+      "start": 66.98,
+      "end": 72.16,
+      "text": " Ketika kontainer dimuat, kapal turun lebih dalam untuk memindahkan air tambahan",
+      "tokens": [
+        51113,
+        591,
+        302,
+        5439,
+        14373,
+        491,
+        260,
+        5013,
+        84,
+        267,
+        11,
+        13816,
+        304,
+        3243,
+        409,
+        20451,
+        23063,
+        12711,
+        1334,
+        471,
+        545,
+        5225,
+        1988,
+        3629,
+        21436,
+        51372
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.07874693,
+      "compression_ratio": 1.6666666,
+      "no_speech_prob": 0.007820129
+    },
+    {
+      "id": 19,
+      "seek": 5202,
+      "start": 72.16,
+      "end": 77.36,
+      "text": " Garis Plimsoll di lambung menandai batas aman agar cadangan udara tetap cukup",
+      "tokens": [
+        51372,
+        7995,
+        271,
+        430,
+        4197,
+        539,
+        285,
+        1026,
+        10097,
+        1063,
+        1706,
+        474,
+        1301,
+        7362,
+        296,
+        42943,
+        623,
+        289,
+        12209,
+        17017,
+        11727,
+        2419,
+        23319,
+        569,
+        37485,
+        1010,
+        51632
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.07874693,
+      "compression_ratio": 1.6666666,
+      "no_speech_prob": 0.007820129
+    },
+    {
+      "id": 20,
+      "seek": 5202,
+      "start": 77.78,
+      "end": 80.84,
+      "text": " Jika lambung bocor dan air memenuhi rongga udara",
+      "tokens": [
+        51653,
+        508,
+        5439,
+        10097,
+        1063,
+        748,
+        19558,
+        3277,
+        1988,
+        1334,
+        268,
+        3232,
+        72,
+        367,
+        556,
+        3680,
+        11727,
+        2419,
+        51806
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.07874693,
+      "compression_ratio": 1.6666666,
+      "no_speech_prob": 0.007820129
+    },
+    {
+      "id": 21,
+      "seek": 8084,
+      "start": 80.84,
+      "end": 82.24,
+      "text": " Kapal akan tenggelam",
+      "tokens": [
+        50365,
+        21216,
+        304,
+        16281,
+        10370,
+        10345,
+        335,
+        50435
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.08413788,
+      "compression_ratio": 1.4360902,
+      "no_speech_prob": 0.00046992302
+    },
+    {
+      "id": 22,
+      "seek": 8084,
+      "start": 82.24,
+      "end": 87.299995,
+      "text": " Sekat kedap air mengunci kebocoran di satu ruang saja agar kapal bertahan",
+      "tokens": [
+        50435,
+        24285,
+        267,
+        42472,
+        569,
+        1988,
+        15330,
+        11228,
+        803,
+        65,
+        905,
+        284,
+        282,
+        1026,
+        27679,
+        5420,
+        656,
+        32617,
+        623,
+        289,
+        13816,
+        304,
+        50098,
+        21436,
+        50688
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.08413788,
+      "compression_ratio": 1.4360902,
+      "no_speech_prob": 0.00046992302
+    },
+    {
+      "id": 23,
+      "seek": 8084,
+      "start": 87.299995,
+      "end": 93.7,
+      "text": " Dengan memberi ruang di dalam baja, kapal membiarkan air sendiri yang menopang seluruh bebannya",
+      "tokens": [
+        50688,
+        6458,
+        1275,
+        4006,
+        72,
+        5420,
+        656,
+        1026,
+        23063,
+        49427,
+        11,
+        13816,
+        304,
+        1334,
+        5614,
+        45173,
+        1988,
+        39536,
+        5581,
+        1706,
+        404,
+        656,
+        5851,
+        374,
+        3232,
+        35348,
+        24225,
+        51008
+      ],
+      "temperature": 0,
+      "avg_logprob": -0.08413788,
+      "compression_ratio": 1.4360902,
+      "no_speech_prob": 0.00046992302
+    }
+  ]
+}
